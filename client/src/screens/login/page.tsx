@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 const LoginPage = () => {
    return (
-      <section className="flex flex-col justify-center items-center min-h-dvh gap-6 p-4">
+      <section className="flex bg-white flex-col justify-center items-center min-h-dvh gap-6 p-4">
          <div className="text-center space-y-4">
             <div className="flex items-center justify-center gap-2 text-primary-dark text-32 font-bold">
                <FileText className="w-8 h-8" />
@@ -22,7 +22,7 @@ const LoginPage = () => {
          </div>
 
          <div 
-            className="border border-[#BCCBB9] rounded-2xl p-8 w-full md:w-105 space-y-6"
+            className="border bg-white border-[#BCCBB9] rounded-2xl p-8 w-full md:w-105 space-y-6"
          >
             <AppInput 
                label="Email Address"
