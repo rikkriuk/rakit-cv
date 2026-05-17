@@ -6,7 +6,7 @@ import { useState } from "react";
 
 type AppInputProps = {
    label: string
-   type?: string
+   type?: "text" | "password" | "textarea"
    sideLabel?: string
    onSideLabelClick?: () => void
 } & React.InputHTMLAttributes<HTMLInputElement>
@@ -50,24 +50,33 @@ const AppInput = ({
          )}
          </div>
          
-         <div
-            className="relative"
-         >
-            <input 
+         <div className="relative">
+         {type === "textarea" ? (
+            <textarea
                id={formName}
-               type={inputType} 
-               className={`app-input w-full ${type === "password" && "pr-10!"}`}
-               {...props}
+               className="app-input w-full"
+               rows={4}
+               {...(props as any)}
             />
-
-            {type === "password" && (
-               <AppButton
-                  type="reset"
-                  label={eyeOpen ? <EyeIcon /> :<EyeClosed />}
-                  className="absolute right-6 translate-1/2"
-                  onClick={() => setEyeOpen(!eyeOpen)}
+         ) : (
+            <>
+               <input
+                  id={formName}
+                  type={inputType}
+                  className={`app-input w-full ${type === "password" ? "pr-10!" : ""}`}
+                  {...props}
                />
-            )}
+
+               {type === "password" && (
+                  <AppButton 
+                     type="reset" 
+                     label={eyeOpen ? <EyeIcon /> :<EyeClosed />} 
+                     className="absolute right-6 translate-1/2" 
+                     onClick={() => setEyeOpen(!eyeOpen)} 
+                  />
+               )}
+            </>
+         )}
          </div>
       </div>
    )

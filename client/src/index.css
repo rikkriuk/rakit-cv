@@ -10,9 +10,13 @@
   --text-32: 32px;
 }
 
+body {
+  background-color: #EBFAE9;
+}
+
 .app-input {
   border: 1px solid #BCCBB9;
-  max-height: 49px;
+  /* max-height: 49px; */
   color: #6B7280;
   font-size: 16px;
   padding: 12px;

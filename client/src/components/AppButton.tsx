@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 type AppButtonProps = {
    type?: "primary" | "secondary" | "reset";
    icon?: ReactNode;
+   rightIcon?: ReactNode;
    label: string | ReactNode;
+   disabled?: boolean;
    className?: string;
    onClick?: () => void;
 }
@@ -11,11 +13,13 @@ type AppButtonProps = {
 const AppButton = ({ 
    type = "primary",
    icon,
+   rightIcon,
+   disabled,
    label,
    className,
    onClick,
 }: AppButtonProps) => {
-   let defaultClass = `cursor-pointer transition active:scale-95 ${icon && "flex items-center justify-center gap-2"}`;
+   let defaultClass = `cursor-pointer transition active:scale-95 ${(icon || rightIcon) && "flex items-center justify-center gap-2"}`;
    
    switch (type) {
       case "primary":
@@ -33,11 +37,13 @@ const AppButton = ({
 
    return (
       <button
+         disabled={disabled ?? false}
          className={`${defaultClass} ${className} `}
-         onClick={onClick}
+         onClick={onClick ?? onClick}
       >
          {icon}
          {label}
+         {rightIcon}
       </button>
    )
 }
